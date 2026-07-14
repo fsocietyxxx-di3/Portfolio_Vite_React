@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-teal: #4DCDB9;
+  --color-orange: #FF6A4C;
+  --color-yellow: #FFD343;
+  --color-green: #78C173;
+  --color-dark-orange: #F78540;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fafafa;
+  color: #171717;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  background-color: #0d0d0d;
+  color: #f5f5f5;
+}
+
+.grid-bg {
+  background-image: linear-gradient(#e5e5e5 1px, transparent 1px),
+    linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.dark .grid-bg {
+  background-image: linear-gradient(#1f1f1f 1px, transparent 1px),
+    linear-gradient(90deg, #1f1f1f 1px, transparent 1px);
+}
+
+.aesthetic-hero-stroke {
+  color: #000000 !important;
+  -webkit-text-stroke: 0px transparent !important;
+  text-shadow: none !important;
+}
+
+.dark .aesthetic-hero-stroke {
+  color: #ffffff !important;
+  -webkit-text-stroke: 0px transparent !important;
+  text-shadow: none !important;
+}
+
+.aesthetic-text-stroke {
+  color: #000000 !important;
+  -webkit-text-stroke: 0px transparent !important;
+  text-shadow: none !important;
+}
+
+.dark .aesthetic-text-stroke {
+  color: #ffffff !important;
+  -webkit-text-stroke: 0px transparent !important;
+  text-shadow: none !important;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes laser-scan {
+  0% {
+    top: -5%;
+  }
+  50% {
+    top: 105%;
+  }
+  100% {
+    top: -5%;
+  }
+}
+
+.project-title-text {
+  color: #000000 !important;
+  transition: color 0.3s ease;
+}
+
+.dark .project-title-text {
+  color: #ffffff !important;
+}
+
+.group\/item:hover .project-title-text {
+  color: #4DCDB9 !important;
+}
+
+.about-strong {
+  color: #000000 !important;
+  transition: color 0.3s ease;
+}
+
+.dark .about-strong {
+  color: #ffffff !important;
+}
+
+/* Force all grey text classes to black when in light mode for maximum readability, excluding header navigation */
+:root:not(.dark) main .text-neutral-300,
+:root:not(.dark) main .text-neutral-400,
+:root:not(.dark) main .text-neutral-500,
+:root:not(.dark) main .text-neutral-600,
+:root:not(.dark) main .text-neutral-700,
+:root:not(.dark) main .text-neutral-800,
+:root:not(.dark) main .text-neutral-900,
+:root:not(.dark) main .text-gray-300,
+:root:not(.dark) main .text-gray-400,
+:root:not(.dark) main .text-gray-500,
+:root:not(.dark) main .text-gray-600,
+:root:not(.dark) main .text-gray-700,
+:root:not(.dark) main .text-gray-800,
+:root:not(.dark) main .text-gray-900 {
+  color: #000000 !important;
+}
+
+/* Force all grey text classes to white when in dark mode for maximum readability, excluding header navigation */
+.dark main .text-neutral-100,
+.dark main .text-neutral-200,
+.dark main .text-neutral-300,
+.dark main .text-neutral-400,
+.dark main .text-neutral-500,
+.dark main .text-neutral-600,
+.dark main .text-neutral-700,
+.dark main .text-neutral-800,
+.dark main .text-neutral-900,
+.dark main .text-gray-100,
+.dark main .text-gray-200,
+.dark main .text-gray-300,
+.dark main .text-gray-400,
+.dark main .text-gray-500,
+.dark main .text-gray-600,
+.dark main .text-gray-700,
+.dark main .text-gray-800,
+.dark main .text-gray-900 {
+  color: #ffffff !important;
+}
+
+/* Contact Card Premium Aesthetic Hover Animations */
+.contact-card-btn {
+  position: relative;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  transform: translateY(0) scale(1);
+}
+
+.contact-card-btn:hover {
+  transform: translateY(-6px) scale(1.025);
+  box-shadow: 0 24px 48px -12px rgba(77, 205, 185, 0.22) !important;
+}
+
+/* Light mode color change on hover */
+:root:not(.dark) .contact-card-btn:hover {
+  background-color: #e6fcf8 !important; /* Super fresh pastel mint/teal background */
+  border-color: #4DCDB9 !important;
+}
+
+.dark .contact-card-btn {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Dark mode color change on hover */
+.dark .contact-card-btn:hover {
+  background-color: rgba(77, 205, 185, 0.12) !important; /* Premium translucent teal overlay */
+  border-color: #4DCDB9 !important;
+}
+
+/* Animate internal icons inside contact-card-btn on hover */
+.contact-card-btn .icon-box {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.contact-card-btn:hover .icon-box {
+  transform: scale(1.15) rotate(6deg);
+}
+
+/* Premium General Interactive Card Hover Effect */
+.premium-interactive-card {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.premium-interactive-card:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(77, 205, 185, 0.5) !important;
+  box-shadow: 0 20px 40px -10px rgba(77, 205, 185, 0.15) !important;
+}
+
+:root:not(.dark) .premium-interactive-card:hover {
+  background-color: #f6fdfc !important; /* Very soft pastel glow on light mode */
+}
+
+.dark .premium-interactive-card {
+  background-color: transparent !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .premium-interactive-card:hover {
+  background-color: rgba(77, 205, 185, 0.04) !important; /* Elegant subtle dark teal glow */
+}
+
+/* Back to Top Premium Button style */
+.premium-back-to-top {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.premium-back-to-top::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #4DCDB9, #78C173);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-back-to-top:hover {
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 20px -5px rgba(77, 205, 185, 0.4) !important;
+  transform: translateY(-3px) scale(1.05) !important;
+}
+
+.premium-back-to-top:hover::before {
+  opacity: 1;
+}
+
+
+
+
+
+
